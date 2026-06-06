@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIGEX REGISTRATION</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f172a,#1e3a8a);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:25px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:16px;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#message{
+    margin-top:15px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>DIGEX REGISTRATION</h1>
+<p class="subtitle">Форма регистрации учеников</p>
+
+<form id="registrationForm">
+
+<label>Имя ученика</label>
+<input type="text" name="name" required>
+
+<label>Фамилия ученика</label>
+<input type="text" name="surname" required>
+
+<label>WhatsApp номер родителя</label>
+<input type="tel" name="parent_whatsapp" required>
+
+<label>Возраст ученика</label>
+<input type="number" name="age" required>
+
+<label>Выберите направление</label>
+<select name="course" required>
+    <option value="">Выберите курс</option>
+    <option value="Робототехника">Робототехника</option>
+    <option value="Графический дизайн">Графический дизайн</option>
+    <option value="Компьютерная грамотность">Компьютерная грамотность</option>
+</select>
+
+<button type="submit">Зарегистрироваться</button>
+
+</form>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwx8mpxVOncltHn-GzsAQ7aWH9UjV1iL6w5B-V4UzKvuWvECmIyR7jT7KFT4X1YJLwp/exec";
+
+document.getElementById("registrationForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const data = {
+        name: this.name.value,
+        surname: this.surname.value,
+        parent_whatsapp: this.parent_whatsapp.value,
+        age: this.age.value,
+        course: this.course.value
+    };
+
+    try {
+
+        await fetch(SCRIPT_URL,{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify(data)
+        });
+
+        document.getElementById("message").style.color="green";
+        document.getElementById("message").innerText =
+        "Регистрация успешно отправлена!";
+
+        this.reset();
+
+    } catch(error){
+
+        document.getElementById("message").style.color="red";
+        document.getElementById("message").innerText =
+        "Ошибка отправки данных.";
+
+        console.error(error);
+    }
+
+});
+</script>
+
+</body>
+</html>
